@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Prani Seva Charitable Trust | Compassion in Action</title>
+  <meta name="description" content="Dev Prani Seva Charitable Trust is a registered NGO in Uttarakhand working across education, healthcare, environment, and rural development." />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23E8751A%22/><text y=%22.9em%22 x=%2250%22 fill=%22white%22 font-size=%2260%22 font-family=%22sans-serif%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>द</text></svg>">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dev Prani Seva Charitable Trust | Compassion in Action" />
+  <meta property="og:description" content="Serving communities across Uttarakhand with compassion, transparency, and a commitment to lasting change." />
+  <meta property="og:url" content="https://www.devpranisevatrust.org" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --saffron: #E8751A;
+      --saffron-dark: #C95F0A;
+      --green: #2D6A4F;
+      --green-light: #40916C;
+      --cream: #FDF8F3;
+      --white: #FFFFFF;
+      --ink: #1F2933;
+      --ink-soft: #52606D;
+      --line: #E4E7EB;
+      --shadow: 0 10px 30px rgba(31, 41, 51, 0.08);
+      --radius: 14px;
+      --font: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font); color: var(--ink); background: var(--cream);
+      line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+
+    /* ---------- UTILITY ---------- */
+    .container { width: min(1140px, 92%); margin-inline: auto; }
+    .section { padding: 4.5rem 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 2.8rem; }
+    .section-head .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saffron); margin-bottom: 0.6rem; }
+    .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.25; color: var(--green); margin-bottom: 0.7rem; }
+    .section-head p { color: var(--ink-soft); font-size: 1.02rem; }
+    
+    .btn {
+      display: inline-block; padding: 0.85rem 1.8rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.95rem; border: 2px solid transparent; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--saffron); color: var(--white); box-shadow: 0 6px 18px rgba(232, 117, 26, 0.35); }
+    .btn-primary:hover { background: var(--saffron-dark); }
+    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.6); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-green:hover { background: var(--green-light); }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: sticky; top: 0; z-index: 1000; background: rgba(253, 248, 243, 0.92);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.05rem; color: var(--green); line-height: 1.2; }
+    .logo-mark { width: 40px; height: 40px; background: var(--saffron); color: var(--white); border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 1.2rem; }
+    nav a { font-size: 0.92rem; font-weight: 500; color: var(--ink-soft); transition: color 0.2s; }
+    nav a:hover, nav a.active-link { color: var(--saffron); font-weight: 700; }
+    .nav-cta { display: flex; align-items: center; gap: 0.6rem; }
+    .nav-cta .btn { padding: 0.6rem 1.1rem; font-size: 0.85rem; }
+    
+    /* Language Toggle Button */
+    .lang-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--ink);
+      padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn:hover { background: var(--line); }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.4rem; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--green); margin: 5px 0; border-radius: 2px; transition: 0.3s; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative; min-height: 85vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, rgba(45, 106, 79, 0.9) 0%, rgba(31, 41, 51, 0.85) 100%), url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white); padding: 5rem 0;
+    }
+    .hero-content { max-width: 750px; }
+    .hero .tagline { display: inline-block; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.3rem; }
+    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.15; margin-bottom: 1.1rem; font-weight: 800; }
+    .hero h1 span { color: #FFD166; }
+    .hero p { font-size: 1.08rem; color: rgba(255, 255, 255, 0.88); margin-bottom: 2rem; max-width: 620px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .about-text h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: var(--green); margin-bottom: 1rem; line-height: 1.3; }
+    .about-text p { color: var(--ink-soft); margin-bottom: 1rem; }
+    .value-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.4rem; margin-top: 1.4rem; }
+    .value-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.94rem; color: var(--ink); font-weight: 500; }
+    .value-list li::before { content: "✔"; color: var(--saffron); font-weight: 800; flex-shrink: 0; }
+    .about-visual { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3; background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80') center/cover no-repeat; }
+    .about-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(45, 106, 79, 0.5) 100%); }
+
+    /* ---------- PROGRAMS ---------- */
+    .programs { background: var(--white); }
+    .program-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+    .program-card { background: var(--cream); border-radius: var(--radius); padding: 1.8rem 1.4rem; border: 1px solid var(--line); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .program-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .program-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(232, 117, 26, 0.12); color: var(--saffron); display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 1.1rem; }
+    .program-card h3 { font-size: 1.05rem; color: var(--green); margin-bottom: 0.5rem; }
+    .program-card p { font-size: 0.9rem; color: var(--ink-soft); }
+
+    /* ---------- MISSION ---------- */
+    .mission { background: linear-gradient(135deg, var(--green) 0%, #1B4332 100%); color: var(--white); }
+    .mission .section-head h2 { color: var(--white); }
+    .mission .section-head p { color: rgba(255, 255, 255, 0.8); }
+    .mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; margin-top: 2rem; }
+    .mission-card { padding: 2rem 1.5rem; border-radius: var(--radius); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center; }
+    .mission-icon { font-size: 2rem; color: #FFD166; margin-bottom: 1rem; }
+    .mission-card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: #fff; }
+    .mission-card p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.8); }
+
+    /* ---------- TEAM ---------- */
+    .team { background: var(--white); }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; justify-content: center; }
+    .team-card { background: var(--cream); border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center; border: 1px solid var(--line); transition: transform 0.2s ease; }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--green); color: var(--white); display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; margin: 0 auto 1rem; box-shadow: 0 4px 10px rgba(45, 106, 79, 0.2); }
+    .team-card h3 { font-size: 1.1rem; color: var(--ink); margin-bottom: 0.2rem; }
+    .team-role { font-size: 0.82rem; font-weight: 700; color: var(--saffron); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+    .team-bio { font-size: 0.88rem; color: var(--ink-soft); }
+
+    /* ---------- TRANSPARENCY ---------- */
+    .transparency { background: var(--cream); }
+    .transparency-box { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; background: var(--white); border-radius: var(--radius); padding: 2.5rem; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .transparency-box h3 { font-size: 1.4rem; color: var(--green); margin-bottom: 0.8rem; }
+    .transparency-box p { color: var(--ink-soft); margin-bottom: 1.4rem; font-size: 0.95rem; }
+    .reg-list { list-style: none; display: grid; gap: 0.9rem; }
+    .reg-list li { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.7rem; border-bottom: 1px dashed var(--line); font-size: 0.92rem; }
+    .reg-list li:last-child { border-bottom: none; }
+    .reg-list .label { color: var(--ink-soft); }
+    .reg-list .value { font-weight: 700; color: var(--green); text-align: right; }
+
+    /* ---------- CONTACT ---------- */
+    .contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+    .contact-info h3 { font-size: 1.5rem; color: var(--green); margin-bottom: 0.8rem; }
+    .contact-info p { color: var(--ink-soft); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1.1rem; font-size: 0.92rem; }
+    .contact-detail .icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(232, 117, 26, 0.12); color: var(--saffron); display: grid; place-items: center; flex-shrink: 0; font-size: 1rem; }
+    .contact-detail strong { display: block; color: var(--ink); }
+    .contact-detail span { color: var(--ink-soft); }
+    .form-card { background: var(--cream); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--line); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--ink); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); font-size: 0.92rem; transition: border-color 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(232, 117, 26, 0.12); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-note { font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.5rem; }
+    .form-status { display: none; margin-top: 0.8rem; padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.88rem; }
+    .form-status.success { display: block; background: #E6F4EA; color: #1E7E34; border: 1px solid #B7E1CD; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: #1B4332; color: rgba(255, 255, 255, 0.78); padding: 3rem 0 1.5rem; font-size: 0.9rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand .logo { color: #fff; margin-bottom: 0.8rem; }
+    .footer-brand p { max-width: 300px; font-size: 0.88rem; }
+    .footer-col h4 { color: #fff; font-size: 0.92rem; margin-bottom: 0.8rem; font-weight: 700; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a:hover { color: #FFD166; }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 1.2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); }
+    .footer-bottom a { text-decoration: underline; }
+    .footer-bottom a:hover { color: #FFD166; }
+
+    /* ---------- FLOATING BUTTONS ---------- */
+    .whatsapp-float {
+      position: fixed; bottom: 25px; right: 25px; background-color: #25D366; color: white;
+      border-radius: 50px; padding: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      z-index: 1000; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); background-color: #128C7E; color: white; }
+
+    .back-to-top {
+      position: fixed; bottom: 25px; left: 25px; background-color: var(--green); color: white;
+      border-radius: 50%; width: 44px; height: 44px; border: none; cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); z-index: 1000; display: none;
+      align-items: center; justify-content: center; transition: opacity 0.3s, transform 0.3s;
+    }
+    .back-to-top:hover { transform: scale(1.1); background-color: var(--green-light); }
+
+    /* ---------- MODALS & ANIMATIONS ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(31, 41, 51, 0.6); backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 1.2rem; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: var(--white); border-radius: var(--radius); max-width: 520px; width: 100%; padding: 2rem; position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2); max-height: 90vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--ink-soft); line-height: 1; }
+    .modal h3 { color: var(--green); margin-bottom: 0.8rem; font-size: 1.3rem; }
+    .modal p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.6rem; }
+    .bank-details { background: var(--cream); border-radius: 10px; padding: 1.2rem; margin: 1rem 0; font-size: 0.9rem; }
+    .bank-details p { margin-bottom: 0.4rem; }
+    .bank-details strong { color: var(--ink); }
+    .modal .small { font-size: 0.8rem; color: var(--ink-soft); }
+
+    /* ---------- LEGAL PAGES ---------- */
+    #legalPage { display: none; padding: 5rem 0; background: var(--cream); min-height: 100vh; }
+    .legal-content { background: var(--white); padding: 3rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 800px; margin: 0 auto; }
+    .legal-content h1 { color: var(--green); margin-bottom: 1.5rem; font-size: 2rem; }
+    .legal-content h2 { color: var(--ink); margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.2rem; }
+    .legal-content p, .legal-content li { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 0.8rem; }
+    .legal-content ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .program-grid, .mission-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .transparency-box, .contact-grid { grid-template-columns: 1fr; }
+      .about-visual { order: -1; aspect-ratio: 16 / 9; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      nav ul { display: none; }
+      nav.open ul { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 1.2rem 6%; gap: 1rem; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); z-index: 999; }
+      .hamburger { display: block; }
+      .nav-cta .btn { display: none; }
+      .hero { min-height: 78vh; }
+      .program-grid, .mission-grid, .team-grid, .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .whatsapp-float { bottom: 15px; right: 15px; }
+      .back-to-top { bottom: 15px; left: 15px; }
+      .legal-content { padding: 1.5rem; }
+    }
+    @media (max-width: 420px) {
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MAIN WEBSITE CONTENT -->
+  <div id="mainSite">
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="container header-inner">
+        <a href="#home" class="logo">
+          <span class="logo-mark">द</span>
+          <span>Dev Prani Seva<br /><small style="font-weight:500;font-size:0.72rem;color:var(--ink-soft);">Charitable Trust</small></span>
+        </a>
+        <nav id="mainNav">
+          <ul>
+            <li><a href="#about" data-en="About" data-hi="हमारे बारे में">About</a></li>
+            <li><a href="#programs" data-en="Programs" data-hi="कार्यक्रम">Programs</a></li>
+            <li><a href="#team" data-en="Our Team" data-hi="हमारी टीम">Our Team</a></li>
+            <li><a href="#transparency" data-en="Transparency" data-hi="पारदर्शिता">Transparency</a></li>
+            <li><a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-cta">
+          <button class="lang-btn" id="langToggle">हिंदी</button>
+          <button class="btn btn-primary" onclick="openModal()" data-en="Donate" data-hi="दान करें">Donate</button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content reveal">
+          <span class="tagline" data-en="Registered Public Charitable Trust" data-hi="पंजीकृत सार्वजनिक चैरिटेबल ट्रस्ट">Registered Public Charitable Trust</span>
+          <h1 data-en-html="Dedicated to the <span>service of all</span> in the Himalayas." data-hi-html="हिमालय के <span>सभी लोगों की सेवा</span> के लिए समर्पित।">
+            Dedicated to the <span>service of all</span> in the Himalayas.
+          </h1>
+          <p data-en="Dev Prani Seva Charitable Trust is a newly registered NGO working to uplift communities across Uttarakhand through education, healthcare, environmental conservation, and rural development." data-hi="देव प्राणी सेवा चैरिटेबल ट्रस्ट एक नव-पंजीकृत गैर-सरकारी संगठन (NGO) है जो शिक्षा, स्वास्थ्य सेवा, पर्यावरण संरक्षण और ग्रामीण विकास के माध्यम से पूरे उत्तराखंड के समुदायों के उत्थान के लिए काम कर रहा है।">
+            Dev Prani Seva Charitable Trust is a newly registered NGO working to uplift communities across Uttarakhand through education, healthcare, environmental conservation, and rural development.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openModal()" data-en="Support Our Work" data-hi="हमारे कार्य का समर्थन करें">Support Our Work</button>
+            <!-- 3(2) Volunteer Button -->
+            <button class="btn btn-outline" onclick="scrollToVolunteer()" data-en="Become a Volunteer" data-hi="स्वयंसेवक बनें">Become a Volunteer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <span class="eyebrow" style="color:var(--saffron);font-weight:700;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;" data-en="Who We Are" data-hi="हम कौन हैं">Who We Are</span>
+          <h2 style="margin-top:0.6rem;" data-en="A mission born in the hills, for the people of the hills." data-hi="पहाड़ों में जन्मा एक मिशन, पहाड़ों के लोगों के लिए।">A mission born in the hills, for the people of the hills.</h2>
+          <p data-en="Registered under the Indian Trusts Act of 1882, Dev Prani Seva Charitable Trust was founded with a deep commitment to social welfare. While we are a new organisation, our resolve is strong: to address the root causes of poverty and inequality in Uttarakhand." data-hi="भारतीय ट्रस्ट अधिनियम 1882 के तहत पंजीकृत, देव प्राणी सेवा चैरिटेबल ट्रस्ट की स्थापना सामाजिक कल्याण के लिए गहरी प्रतिबद्धता के साथ की गई थी। हालाँकि हम एक नया संगठन हैं, हमारा संकल्प मजबूत है: उत्तराखंड में गरीबी और असमानता के मूल कारणों का समाधान करना।">
+            Registered under the Indian Trusts Act of 1882, Dev Prani Seva Charitable Trust was founded with a deep commitment to social welfare. While we are a new organisation, our resolve is strong: to address the root causes of poverty and inequality in Uttarakhand.
+          </p>
+          <p data-en="We believe in action over words. From the remote villages of Chamoli to the broader districts of Uttarakhand, we are building a framework to deliver essential support where it is needed most." data-hi="हम शब्दों से अधिक कार्यों में विश्वास करते हैं। चमोली के दूरदराज के गांवों से लेकर उत्तराखंड के व्यापक जिलों तक, हम एक ऐसी व्यवस्था का निर्माण कर रहे हैं जो वहां आवश्यक सहायता प्रदान करे जहां इसकी सबसे अधिक आवश्यकता है।">
+            We believe in action over words. From the remote villages of Chamoli to the broader districts of Uttarakhand, we are building a framework to deliver essential support where it is needed most.
+          </p>
+        </div>
+        <div class="about-visual reveal" role="img" aria-label="Himalayan community"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRAMS ===== -->
+    <section class="section programs" id="programs">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Our Focus Areas" data-hi="हमारे फोकस क्षेत्र">Our Focus Areas</span>
+          <h2 data-en="Where we direct our efforts." data-hi="हम अपने प्रयास कहाँ निर्देशित करते हैं।">Where we direct our efforts.</h2>
+        </div>
+        <div class="program-grid">
+          <div class="program-card reveal">
+            <div class="program-icon">📚</div>
+            <h3 data-en="Education & Literacy" data-hi="शिक्षा और साक्षरता">Education & Literacy</h3>
+            <p data-en="Supporting children's education through scholarships, distributing learning materials, and improving access to quality schooling in remote hill areas." data-hi="छात्रवृत्ति के माध्यम से बच्चों की शिक्षा में सहायता करना, सीखने की सामग्री वितरित करना और दूरदराज के पहाड़ी क्षेत्रों में गुणवत्तापूर्ण स्कूली शिक्षा तक पहुंच में सुधार करना।">
+              Supporting children's education through scholarships, distributing learning materials, and improving access to quality schooling in remote hill areas.
+            </p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon">🏥</div>
+            <h3 data-en="Health & Family Welfare" data-hi="स्वास्थ्य और परिवार कल्याण">Health & Family Welfare</h3>
+            <p data-en="Organising medical camps, spreading awareness about maternal health, and supporting families in accessing basic healthcare facilities." data-hi="चिकित्सा शिविरों का आयोजन, मातृ स्वास्थ्य के बारे में जागरूकता फैलाना और परिवारों को बुनियादी स्वास्थ्य सुविधाओं तक पहुंचने में सहायता करना।">
+              Organising medical camps, spreading awareness about maternal health, and supporting families in accessing basic healthcare facilities.
+            </p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon">🌱</div>
+            <h3 data-en="Environment & Forests" data-hi="पर्यावरण और वन">Environment & Forests</h3>
+            <p data-en="Tree plantation drives, water conservation efforts, and promoting sustainable practices to protect the fragile Himalayan ecosystem." data-hi="वृक्षारोपण अभियान, जल संरक्षण के प्रयास, और नाजुक हिमालयी पारिस्थितिकी तंत्र की रक्षा के लिए टिकाऊ प्रथाओं को बढ़ावा देना।">
+              Tree plantation drives, water conservation efforts, and promoting sustainable practices to protect the fragile Himalayan ecosystem.
+            </p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon">👩‍🌾</div>
+            <h3 data-en="Rural & Women's Dev." data-hi="ग्रामीण और महिला विकास">Rural & Women's Dev.</h3>
+            <p data-en="Facilitating vocational training, supporting women's self-help groups, and creating sustainable livelihood opportunities for poverty alleviation." data-hi="व्यावसायिक प्रशिक्षण की सुविधा, महिलाओं के स्वयं सहायता समूहों का समर्थन, और गरीबी उन्मूलन के लिए स्थायी आजीविका के अवसर पैदा करना।">
+              Facilitating vocational training, supporting women's self-help groups, and creating sustainable livelihood opportunities for poverty alleviation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MISSION ===== -->
+    <section class="section mission">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" style="color:#FFD166;" data-en="Our Commitment" data-hi="हमारी प्रतिबद्धता">Our Commitment</span>
+          <h2 data-en="Starting small, dreaming big." data-hi="छोटी शुरुआत, बड़े सपने।">Starting small, dreaming big.</h2>
+        </div>
+        <div class="mission-grid">
+          <div class="mission-card reveal">
+            <div class="mission-icon">🤝</div>
+            <h3 data-en="Direct Action" data-hi="सीधी कार्रवाई">Direct Action</h3>
+            <p data-en="We are focused on grassroots implementation. We want to be on the ground, working directly with the communities in Uttarakhand." data-hi="हम जमीनी स्तर के कार्यान्वयन पर केंद्रित हैं। हम उत्तराखंड में समुदायों के साथ सीधे काम करना चाहते हैं।">
+              We are focused on grassroots implementation. We want to be on the ground, working directly with the communities in Uttarakhand.
+            </p>
+          </div>
+          <div class="mission-card reveal">
+            <div class="mission-icon">📖</div>
+            <h3 data-en="Absolute Transparency" data-hi="पूर्ण पारदर्शिता">Absolute Transparency</h3>
+            <p data-en="Every donation will be accounted for. We publish our registration details and are committed to complete financial clarity." data-hi="प्रत्येक दान का हिसाब दिया जाएगा। हम अपने पंजीकरण विवरण प्रकाशित करते हैं और पूर्ण वित्तीय स्पष्टता के लिए प्रतिबद्ध हैं।">
+              Every donation will be accounted for. We publish our registration details and are committed to complete financial clarity.
+            </p>
+          </div>
+          <div class="mission-card reveal">
+            <div class="mission-icon">📈</div>
+            <h3 data-en="Sustainable Impact" data-hi="सतत प्रभाव">Sustainable Impact</h3>
+            <p data-en="We don't believe in temporary fixes. Our goal is to create systems and opportunities that empower communities for generations." data-hi="हम अस्थायी समाधानों में विश्वास नहीं करते हैं। हमारा लक्ष्य ऐसी प्रणालियाँ और अवसर बनाना है जो पीढ़ियों तक समुदायों को सशक्त बनाएँ।">
+              We don't believe in temporary fixes. Our goal is to create systems and opportunities that empower communities for generations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section class="section team" id="team">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Leadership" data-hi="नेतृत्व">Leadership</span>
+          <h2 data-en="The people behind the trust." data-hi="ट्रस्ट के पीछे के लोग।">The people behind the trust.</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card reveal">
+            <div class="team-avatar">SS</div>
+            <h3>Seema Rani Sharma</h3>
+            <div class="team-role" data-en="President" data-hi="अध्यक्ष">President</div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">PV</div>
+            <h3>Palash Vashisth</h3>
+            <div class="team-role" data-en="Vice President" data-hi="उपाध्यक्ष">Vice President</div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">NS</div>
+            <h3>Nidhi Sharma</h3>
+            <div class="team-role" data-en="Secretary" data-hi="सचिव">Secretary</div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">TS</div>
+            <h3>Tripti Sharma</h3>
+            <div class="team-role" data-en="Joint Secretary" data-hi="संयुक्त सचिव">Joint Secretary</div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">TV</div>
+            <h3>Tushar Vashisth</h3>
+            <div class="team-role" data-en="Treasurer" data-hi="कोषाध्यक्ष">Treasurer</div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-avatar">PS</div>
+            <h3>Parmod Kumar Sharma</h3>
+            <div class="team-role" data-en="Trustee" data-hi="ट्रस्टी">Trustee</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRANSPARENCY ===== -->
+    <section class="section transparency" id="transparency">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Transparency" data-hi="पारदर्शिता">Transparency</span>
+          <h2 data-en="Verified and Accountable." data-hi="सत्यापित और जवाबदेह।">Verified and Accountable.</h2>
+        </div>
+        <div class="transparency-box reveal">
+          <div>
+            <h3 data-en="Registration Details" data-hi="पंजीकरण विवरण">Registration Details</h3>
+            <ul class="reg-list">
+              <li><span class="label">Trust Name</span><span class="value">Dev Prani Seva Charitable Trust</span></li>
+              <li><span class="label">Registration No.</span><span class="value">UKPDE2026060200170</span></li>
+              <li><span class="label">DARPAN ID</span><span class="value">UK/2026/1172951</span></li>
+              <li><span class="label">Date of Registration</span><span class="value">06-06-2026</span></li>
+              <li><span class="label">Act</span><span class="value">Indian Trusts Act, 1882</span></li>
+              <li><span class="label">City / State</span><span class="value">Chamoli, Uttarakhand</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-en="Accountability" data-hi="जवाबदेही">Accountability</h3>
+            <p data-en="As a newly registered trust, our administrative costs are minimal, allowing maximum funds to go directly to our programs." data-hi="एक नव-पंजीकृत ट्रस्ट के रूप में, हमारी प्रशासनिक लागत न्यूनतम है, जिससे अधिकतम धन सीधे हमारे कार्यक्रमों में जाता है।">
+              As a newly registered trust, our administrative costs are minimal, allowing maximum funds to go directly to our programs.
+            </p>
+            <a href="#contact" class="btn btn-green" style="font-size:0.88rem;padding:0.7rem 1.4rem;" data-en="Request Documents" data-hi="दस्तावेज़ों का अनुरोध करें">Request Documents</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow" style="color:var(--saffron);font-weight:700;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;" data-en="Get Involved" data-hi="शामिल हों">Get Involved</span>
+          <h3 style="margin-top:0.6rem;" data-en="Volunteer, partner, or reach out." data-hi="स्वयंसेवक बनें, साझेदारी करें, या संपर्क करें।">Volunteer, partner, or reach out.</h3>
+          
+          <div class="contact-detail">
+            <span class="icon">📍</span>
+            <div>
+              <strong data-en="Registered Address" data-hi="पंजीकृत पता">Registered Address</strong>
+              <span>Marwadi Post Joshimath, Teh. Joshimath, Chamoli, Uttarakhand - 246443</span>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <span class="icon">🏢</span>
+            <div>
+              <strong data-en="Correspondence Address" data-hi="पत्राचार का पता">Correspondence Address</strong>
+              <span>Om Kutir - 94 Bhogal Road, Bhogal Jangpura, New Delhi, Defence Colony, South East (Delhi) - 110014</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="icon">📧</span>
+            <div>
+              <strong data-en="Email" data-hi="ईमेल">Email</strong>
+              <span>devpranisevatrust@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="icon">📞</span>
+            <div>
+              <strong data-en="Phone" data-hi="फ़ोन">Phone</strong>
+              <span>+91 9910314050</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <h3 style="color:var(--green);margin-bottom:0.4rem;font-size:1.2rem;" data-en="Send us a message" data-hi="हमें संदेश भेजें">Send us a message</h3>
+          
+          <form id="contactForm">
+            <!-- Replace YOUR_ACCESS_KEY_HERE with your actual key from web3forms.com -->
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" data-en="Full Name *" data-hi="पूरा नाम *">Full Name *</label>
+                <input type="text" id="name" name="name" required placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label for="email" data-en="Email *" data-hi="ईमेल *">Email *</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone" data-en="Phone" data-hi="फ़ोन">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" />
+              </div>
+              <div class="form-group">
+                <label for="interest" data-en="I am interested in *" data-hi="मैं इसमें रुचि रखता हूँ *">I am interested in *</label>
+                <select id="interest" name="interest" required>
+                  <option value="" data-en="Select an option" data-hi="एक विकल्प चुनें">Select an option</option>
+                  <option value="Volunteering" data-en="Volunteering" data-hi="स्वयंसेवा">Volunteering</option>
+                  <option value="Donating" data-en="Donating" data-hi="दान करना">Donating</option>
+                  <option value="Partnership" data-en="Partnership / CSR" data-hi="साझेदारी / सीएसआर">Partnership / CSR</option>
+                  <option value="Other" data-en="Other" data-hi="अन्य">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message" data-en="Message *" data-hi="संदेश *">Message *</label>
+              <textarea id="message" name="message" required placeholder="Tell us how you would like to get involved..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-green" style="width:100%;" id="submitBtn" data-en="Send Message" data-hi="संदेश भेजें">Send Message</button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo">
+              <span class="logo-mark">द</span>
+              <span style="color:#fff;">Dev Prani Seva Charitable Trust</span>
+            </div>
+            <p data-en="Serving communities across Uttarakhand with compassion, transparency, and a commitment to lasting change." data-hi="करुणा, पारदर्शिता और स्थायी बदलाव की प्रतिबद्धता के साथ पूरे उत्तराखंड में समुदायों की सेवा करना।">
+              Serving communities across Uttarakhand with compassion, transparency, and a commitment to lasting change.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h4>
+            <ul>
+              <li><a href="#about" data-en="About Us" data-hi="हमारे बारे में">About Us</a></li>
+              <li><a href="#programs" data-en="Programs" data-hi="कार्यक्रम">Programs</a></li>
+              <li><a href="#team" data-en="Our Team" data-hi="हमारी टीम">Our Team</a></li>
+              <li><a href="#transparency" data-en="Transparency" data-hi="पारदर्शिता">Transparency</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Legal" data-hi="कानूनी">Legal</h4>
+            <ul>
+              <!-- 4(4) Separate Legal Pages -->
+              <li><a href="#privacy" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a></li>
+              <li><a href="#terms" data-en="Terms of Use" data-hi="उपयोग की शर्तें">Terms of Use</a></li>
+              <li><a href="#refund" data-en="Refund Policy" data-hi="धनवापसी नीति">Refund Policy</a></li>
+              <li><a href="#transparency" data-en="Registration Details" data-hi="पंजीकरण विवरण">Registration Details</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Dev Prani Seva Charitable Trust. All rights reserved.</span>
+          <span>Reg. No: UKPDE2026060200170 | DARPAN: UK/2026/1172951</span>
+        </div>
+      </div>
+    </footer>
+  </div> <!-- END MAIN SITE -->
+
+  <!-- 4(4) LEGAL PAGES CONTAINER -->
+  <div id="legalPage">
+    <div class="container">
+      <div class="legal-content">
+        <a href="#home" class="btn btn-green" style="margin-bottom: 2rem; font-size: 0.85rem; padding: 0.5rem 1rem;" data-en="← Back to Home" data-hi="← मुख्य पृष्ठ पर वापस जाएं">← Back to Home</a>
+        <h1 id="legalTitle">Legal Page</h1>
+        <div id="legalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <!-- WhatsApp Button (Number updated to 9910314050) -->
+  <a href="https://wa.me/919910314050" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+      <path d="M16 2a13 13 0 0 0-11.3 19.6L3 29l7.6-2a13 13 0 1 0 5.4-25zm0 23.8a11 11 0 0 1-5.6-1.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A11 11 0 1 1 16 25.8zm6.1-8.3c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2s-.8 1.1-1 1.3c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.6c-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.3 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/>
+    </svg>
+  </a>
+
+  <!-- Back to Top Button (4-3) -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- ===== DONATION MODAL ===== -->
+  <div class="modal-overlay" id="donateModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <h3 data-en="Support Our Work" data-hi="हमारे कार्य का समर्थन करें">Support Our Work</h3>
+      <p data-en="Online payment gateway is being set up. In the meantime, you can contribute directly via bank transfer." data-hi="ऑनलाइन भुगतान गेटवे स्थापित किया जा रहा है। इस बीच, आप सीधे बैंक ट्रांसफर के माध्यम से योगदान कर सकते हैं।">Online payment gateway is being set up. In the meantime, you can contribute directly via bank transfer.</p>
+      <div class="bank-details">
+        <p><strong data-en="Account Name:" data-hi="खाता नाम:">Account Name:</strong> Dev Prani Seva Charitable Trust</p>
+        <p><strong data-en="Account Number:" data-hi="खाता संख्या:">Account Number:</strong> [Please enter Account Number]</p>
+        <p><strong data-en="IFSC Code:" data-hi="आईएफएससी कोड:">IFSC Code:</strong> [Please enter IFSC Code]</p>
+        <p><strong data-en="Bank & Branch:" data-hi="बैंक और शाखा:">Bank & Branch:</strong> [Please enter Bank Details]</p>
+        <p><strong data-en="UPI ID:" data-hi="यूपीआई आईडी:">UPI ID:</strong> [Please enter UPI ID]</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- LANGUAGE TOGGLE SYSTEM ----------
+    const langToggleBtn = document.getElementById('langToggle');
+    let currentLang = localStorage.getItem('siteLang') || 'en';
+
+    function applyLanguage(lang) {
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${lang}`);
+      });
+      document.querySelectorAll('[data-en-html]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${lang}-html`);
+      });
+      
+      // Update placeholder text based on language
+      const placeholders = {
+        'name': { en: 'Your name', hi: 'आपका नाम' },
+        'email': { en: 'you@example.com', hi: 'you@example.com' },
+        'phone': { en: '+91 XXXXX XXXXX', hi: '+91 XXXXX XXXXX' },
+        'message': { en: 'Tell us how you would like to get involved...', hi: 'हमें बताएं कि आप कैसे शामिल होना चाहते हैं...' }
+      };
+      for (const [id, texts] of Object.entries(placeholders)) {
+        const input = document.getElementById(id);
+        if(input) input.placeholder = texts[lang];
+      }
+
+      langToggleBtn.innerText = lang === 'en' ? 'हिंदी' : 'English';
+      localStorage.setItem('siteLang', lang);
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      applyLanguage(currentLang);
+    });
+    applyLanguage(currentLang); // Apply on load
+
+    // ---------- 3(2) VOLUNTEER ACTION ----------
+    function scrollToVolunteer() {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('interest').value = 'Volunteering';
+        document.getElementById('message').focus();
+      }, 800);
+    }
+
+    // ---------- MOBILE NAV ----------
+    const hamburger = document.getElementById('hamburger');
+    const mainNav = document.getElementById('mainNav');
+    hamburger.addEventListener('click', () => mainNav.classList.toggle('open'));
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- MODALS ----------
+    const donateModal = document.getElementById('donateModal');
+    function openModal() { donateModal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { donateModal.classList.remove('active'); document.body.style.overflow = ''; }
+    donateModal.addEventListener('click', (e) => {
+      if (e.target === donateModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ---------- 4(3) BACK TO TOP ----------
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTopBtn.style.display = 'flex';
+      } else {
+        backToTopBtn.style.display = 'none';
+      }
+    });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ---------- SCROLL ANIMATIONS ----------
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { root: null, threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ---------- ACTIVE NAV LINK ----------
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav ul li a');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active-link');
+            if (link.getAttribute('href') === `#${entry.target.id}`) link.classList.add('active-link');
+          });
+        }
+      });
+    }, { rootMargin: "-20% 0px -60% 0px" });
+    sections.forEach(section => navObserver.observe(section));
+
+    // ---------- 4(4) LEGAL PAGES CLIENT-SIDE ROUTER ----------
+    const legalPage = document.getElementById('legalPage');
+    const mainSite = document.getElementById('mainSite');
+    const legalTitle = document.getElementById('legalTitle');
+    const legalBody = document.getElementById('legalBody');
+
+    const legalContentData = {
+      privacy: {
+        title: { en: "Privacy Policy", hi: "गोपनीयता नीति" },
+        body: `<p>We respect your privacy. This policy explains what information we collect through this website and how we use it.</p>
+               <h2>What we collect</h2>
+               <p>When you submit the contact or volunteer form, we receive your name, email address, phone number (if provided), and your message. We do not collect payment information through this website.</p>
+               <h2>How we use it</h2>
+               <p>Your information is used solely to respond to your enquiry, coordinate volunteering, or process a donation receipt request. We do not sell or share your personal data with third parties for marketing.</p>
+               <h2>Your rights</h2>
+               <p>You may request access to, correction of, or deletion of your personal data by writing to <strong>devpranisevatrust@gmail.com</strong>.</p>`
+      },
+      terms: {
+        title: { en: "Terms of Use", hi: "उपयोग की शर्तें" },
+        body: `<p>By accessing this website, you agree to these terms of use.</p>
+               <h2>Content</h2>
+               <p>The content on this website is for general information about Dev Prani Seva Charitable Trust. While we strive to keep information accurate, we make no warranties of any kind.</p>
+               <h2>Intellectual Property</h2>
+               <p>All logos, text, and graphics on this site are the property of the Trust unless otherwise stated.</p>
+               <h2>External Links</h2>
+               <p>Our website may contain links to external sites (like WhatsApp). We are not responsible for the content or privacy practices of those sites.</p>`
+      },
+      refund: {
+        title: { en: "Refund Policy", hi: "धनवापसी नीति" },
+        body: `<p>Thank you for supporting Dev Prani Seva Charitable Trust.</p>
+               <h2>Donations</h2>
+               <p>All donations made to the Trust are voluntary and non-refundable. Once a donation is processed, it cannot be refunded.</p>
+               <h2>Errors</h2>
+               <p>If you believe you have made an error in your donation (e.g., entered the wrong amount), please contact us immediately at <strong>devpranisevatrust@gmail.com</strong> with your transaction details. We will review the situation on a case-by-case basis.</p>
+               <h2>Contact</h2>
+               <p>For any queries related to your contribution, please reach out to us via the contact information on our homepage.</p>`
+      }
+    };
+
+    function handleRouting() {
+      const hash = window.location.hash.replace('#', '');
+      
+      if (['privacy', 'terms', 'refund'].includes(hash)) {
+        // Show legal page
+        mainSite.style.display = 'none';
+        legalPage.style.display = 'block';
+        window.scrollTo(0, 0);
+        
+        const data = legalContentData[hash];
+        legalTitle.innerText = data.title[currentLang] || data.title['en'];
+        legalBody.innerHTML = data.body;
+        
+        // Need to update the "Back to Home" button text dynamically
+        const backBtn = legalPage.querySelector('a[href="#home"]');
+        backBtn.innerText = currentLang === 'en' ? "← Back to Home" : "← मुख्य पृष्ठ पर वापस जाएं";
+      } else {
+        // Show main site
+        mainSite.style.display = 'block';
+        legalPage.style.display = 'none';
+        
+        // Scroll to section if a valid section hash exists
+        if (hash && hash !== 'home') {
+           const target = document.getElementById(hash);
+           if (target) target.scrollIntoView();
+        }
+      }
+    }
+    window.addEventListener('hashchange', handleRouting);
+    window.addEventListener('load', handleRouting);
+
+    // ---------- WEB3FORMS SUBMIT ----------
+    const form = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const interest = document.getElementById('interest').value;
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !interest || !message) {
+        formStatus.className = 'form-status';
+        formStatus.style.display = 'block';
+        formStatus.style.background = '#FDECEA'; formStatus.style.color = '#B71C1C'; formStatus.style.border = '1px solid #F5C6CB';
+        formStatus.textContent = currentLang === 'en' ? 'Please fill in all required fields.' : 'कृपया सभी आवश्यक फ़ील्ड भरें।';
+        return;
+      }
+
+      const originalBtnText = submitBtn.innerText;
+      submitBtn.textContent = currentLang === 'en' ? 'Sending...' : 'भेजा जा रहा है...';
+      submitBtn.disabled = true;
+
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: json
+      })
+      .then(async (response) => {
+        let resJson = await response.json();
+        if (response.status == 200) {
+          formStatus.className = 'form-status success';
+          formStatus.style.display = 'block';
+          formStatus.textContent = currentLang === 'en' ? 'Thank you! Your message has been sent successfully.' : 'धन्यवाद! आपका संदेश सफलतापूर्वक भेज दिया गया है।';
+          form.reset();
+        } else {
+          formStatus.className = 'form-status';
+          formStatus.style.display = 'block';
+          formStatus.style.background = '#FDECEA'; formStatus.style.color = '#B71C1C'; formStatus.style.border = '1px solid #F5C6CB';
+          formStatus.textContent = resJson.message || (currentLang === 'en' ? 'Something went wrong.' : 'कुछ गलत हो गया।');
+        }
+      })
+      .catch(() => {
+        formStatus.className = 'form-status';
+        formStatus.style.display = 'block';
+        formStatus.style.background = '#FDECEA'; formStatus.style.color = '#B71C1C'; formStatus.style.border = '1px solid #F5C6CB';
+        formStatus.textContent = currentLang === 'en' ? 'Unable to send message. Please try again.' : 'संदेश भेजने में असमर्थ। कृपया पुन: प्रयास करें।';
+      })
+      .finally(() => {
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
